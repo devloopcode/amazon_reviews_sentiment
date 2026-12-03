@@ -41,8 +41,12 @@ NEGATIVE_LABEL = 1              # the class we want to catch (used for precision
 TEXT_MODE = "text"              # model input = Text_clean only (no Summary)
 LABELED_FILE = INTERIM_DIR / "reviews_labeled.parquet"
 
-# ---------- Decided later (do not use before the step that sets them) ----------
-SPLIT_SIZES = None    # decided in Step 4
+# ---------- Split (decided in Step 4: option 2) ----------
+SPLIT_STRATEGY = "grouped_by_user"   # StratifiedGroupKFold, groups = UserId
+SPLIT_GROUP_COL = "UserId"
+SPLIT_N_FOLDS = 10                   # fold 0 -> test, fold 1 -> val, folds 2-9 -> train (~80/10/10)
+SPLIT_FILES = {name: PROCESSED_DIR / f"{name}.parquet" for name in ("train", "val", "test")}
+# The test set is used ONCE, in Step 12. Never load SPLIT_FILES["test"] before that.
 
 
 def set_seed(seed: int = SEED) -> None:

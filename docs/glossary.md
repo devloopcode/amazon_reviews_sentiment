@@ -49,3 +49,9 @@ Plain-language definitions, each with a tiny example. New terms are added at eve
 **Feature:** an input the model uses to predict. *Example:* the words of the review text. Score is **not** a feature, because it's where the label comes from.
 
 **Target leakage:** a feature that contains the answer, or information that isn't available at prediction time. *Example:* feeding `Score` to the model, or helpfulness votes that only exist after other people read the review.
+
+**Train / validation / test set:** train = data the model learns from. Validation = data to compare models and tune settings. Test = data used **once** at the end for the final grade. *Example:* 290,579 / 36,323 / 36,323 reviews.
+
+**Stratified split:** a split that keeps the class % the same in every part. *Example:* train, val and test all have about 15.67% negatives.
+
+**Grouped split:** a split where all rows of one group (here: one user) stay together in one part. *Example:* if user A has 20 reviews, all 20 go to train, or all to val, or all to test.

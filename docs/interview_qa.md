@@ -53,3 +53,11 @@ A: 1-2 stars = negative (label 1), 4-5 stars = positive (label 0), and 3 stars d
 
 **Q: Why didn't you use UserId or helpfulness as features?**
 A: Helpfulness votes arrive after a review is posted, so a new review doesn't have them. UserId would let the model memorize reviewers instead of reading: users with 10 or more reviews put about 90% of their reviews in one class, and that wouldn't generalize to new users.
+
+## Step 4 — Split
+
+**Q: How did you split your data?**
+A: 80/10/10 into train, validation and test, stratified so each has about 15.7% negatives, and the same split is used for every model. I tune and choose only on validation and cross-validation, and I touch the test set once at the end.
+
+**Q: Why consider grouping by user?**
+A: With a random split, about 42% of test reviews came from users who also had reviews in train, so the model could partly recognize writers. Grouping by UserId removes that overlap, so the test score reflects new customers.
