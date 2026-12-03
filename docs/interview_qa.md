@@ -12,3 +12,14 @@ A: TF-IDF with a linear model is a strong, fast and interpretable baseline for t
 
 **Q: Why not use accuracy?**
 A: The data is imbalanced toward positive reviews. A model that always predicts "positive" gets high accuracy but catches no negative reviews. That's why I report precision, recall and F1 for the negative class, plus PR-AUC.
+
+## Step 1 — Load and inspect
+
+**Q: What did you check first when you got the dataset?**
+A: Shape, columns and dtypes against the expected schema, missing values per column, duplicates, the rating distribution, the date range and text lengths. 568,454 rows, 10 columns, missing values only in `ProfileName` (26) and `Summary` (27), none in `Text`.
+
+**Q: How imbalanced is the data?**
+A: 5-star reviews are 63.88%. 1-star (9.19%) and 2-star (5.24%) together are about 14%. So I treat negatives as the class to catch and measure precision, recall, F1 and PR-AUC for that class.
+
+**Q: You found 0 duplicate rows. So no duplicates?**
+A: No. Every row has a unique `Id`, so a full-row check can't find copies of the same review posted under different product IDs. I checked for those separately on (UserId, ProfileName, Time, Text) and on the text alone.

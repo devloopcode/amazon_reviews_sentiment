@@ -13,3 +13,15 @@ Plain-language definitions, each with a tiny example. New terms are added at eve
 **Editable install (`pip install -e .`):** installs our own code as a package but points at the source folder, so edits take effect without reinstalling. *Example:* change `config.SEED`, and the next `from reviews import config` sees the new value.
 
 **Data leakage:** information the model wouldn't have in real life sneaks into training or evaluation. *Example:* the same review sits in train and test, so the model is "graded" on something it memorized.
+
+**DataFrame:** a table in pandas, with rows and named columns. *Example:* `df.shape == (568454, 10)` means 568,454 rows and 10 columns.
+
+**dtype (data type):** what kind of values a column holds. *Example:* `Score` is int64 (whole numbers), `Text` is str (text). If `Score` were text, `"5" > "10"` would be True, which is wrong for numbers.
+
+**Missing value (NaN):** an empty cell. *Example:* 27 rows have no `Summary`. We count them. We don't fill them with made-up values.
+
+**Unix timestamp:** a date stored as the number of seconds since 1970-01-01. *Example:* `1303862400` → 2011-04-27.
+
+**Percentile:** the value below which a given % of the data falls. *Example:* the 95th percentile of review length is 218 words, so 95% of reviews have 218 words or fewer.
+
+**Class imbalance:** one class is much more common than the other. *Example:* 63.88% of reviews have 5 stars but only 9.19% have 1 star, so "always predict positive" looks accurate but is useless.
