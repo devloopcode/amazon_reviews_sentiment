@@ -37,3 +37,9 @@ Plain-language definitions, each with a tiny example. New terms are added at eve
 **Negation:** a word that flips meaning. *Example:* "good" vs "not good". Removing "not" flips the label.
 
 **Parquet:** a compressed, column-based file format. *Example:* unlike CSV, it remembers that `Datetime` is a date and `Score` is an integer, and it loads much faster.
+
+**Duplicate (exact):** two rows with the same content on the columns we compare. *Example:* the same user, time and text under two ProductIds.
+
+**Near-duplicate:** texts that differ only in tiny ways like punctuation, case or spacing. *Example:* "cost-cutting" vs "cost cutting" in an otherwise identical review.
+
+**Label noise:** wrong or inconsistent labels. *Example:* the exact same review text stored once with 1 star and once with 5 stars.

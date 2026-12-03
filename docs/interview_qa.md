@@ -34,3 +34,14 @@ A: Standard lists like scikit-learn's contain "not", "no" and "never". Removing 
 
 **Q: How did you handle missing values?**
 A: I only counted them. `Text` had none, and `Summary` had 27. I didn't fill them with placeholders, because invented text could become a signal the model learns.
+
+## Step 3 — Duplicates
+
+**Q: Did your dataset have duplicates? How did you find them?**
+A: Yes, about 31% of rows. A full-row check found 0 because every row has a unique Id. Grouping on UserId, ProfileName, Time and Text found 174,521 extra copies of reviews posted under several product variants (one review appeared 199 times). Then I checked identical and near-identical text alone, which found a few hundred more.
+
+**Q: Why does it matter for evaluation?**
+A: If a copy of a review is in train and another in test, the model is tested on something it has already seen, so the score overestimates performance on new reviews. That's why I deduplicated before splitting and wrote a test that checks no text is shared between train, validation and test.
+
+**Q: What did you do when copies disagreed on the rating?**
+A: Identical text with different star ratings is label noise, and I can't know which rating is right. I counted those groups and removed them explicitly instead of keeping a random copy.

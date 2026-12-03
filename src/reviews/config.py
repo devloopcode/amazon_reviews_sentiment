@@ -29,6 +29,11 @@ SEED = 42
 # ---------- Plots ----------
 FIG_DPI = 150
 
+# ---------- Deduplication (decided in Step 3: option A) ----------
+DEDUP_CONFLICT_RULE = "drop"   # groups whose copies disagree on Score are removed
+DEDUP_TEXT_MODE = "alnum"      # text-only dedup key: lowercase, letters + digits only
+DEDUP_FILE = INTERIM_DIR / "reviews_dedup.parquet"
+
 # ---------- Decided later (do not use before the step that sets them) ----------
 LABEL_MAPPING = None  # decided in Step 3b
 TEXT_FIELDS = None    # decided in Step 3b
