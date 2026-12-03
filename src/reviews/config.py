@@ -1,0 +1,57 @@
+"""Central settings: paths, random seed, and constants.
+
+Every other module imports from here, so a setting is changed in ONE place.
+Values marked "decided in Step N" are placeholders until we decide them together.
+"""
+import os
+import random
+from pathlib import Path
+
+import numpy as np
+
+# ---------- Paths ----------
+ROOT = Path(__file__).resolve().parents[2]  # project root (src/reviews/config.py -> up 2)
+DATA_DIR = ROOT / "data"
+RAW_DIR = DATA_DIR / "raw"
+INTERIM_DIR = DATA_DIR / "interim"
+PROCESSED_DIR = DATA_DIR / "processed"
+RAW_FILE = RAW_DIR / "Reviews.csv"
+
+MODELS_DIR = ROOT / "models"
+FIGURES_DIR = ROOT / "figures"
+REPORTS_DIR = ROOT / "reports"
+TRAINING_LOGS_DIR = REPORTS_DIR / "training_logs"
+METRICS_FILE = REPORTS_DIR / "metrics.json"
+
+# ---------- Reproducibility ----------
+SEED = 42
+
+# ---------- Plots ----------
+FIG_DPI = 150
+
+# ---------- Decided later (do not use before the step that sets them) ----------
+LABEL_MAPPING = None  # decided in Step 3b
+TEXT_FIELDS = None    # decided in Step 3b
+SPLIT_SIZES = None    # decided in Step 4
+
+
+def set_seed(seed: int = SEED) -> None:
+    """Make random results repeatable: Python, NumPy and (if installed) PyTorch."""
+    random.seed(seed)
+    os.environ["PYTHONHASHSEED"] = str(seed)
+    np.random.seed(seed)
+    try:
+        import torch
+        torch.manual_seed(seed)  # also seeds CUDA/MPS generators
+    except ImportError:
+        pass
+
+
+def get_device():
+    """Best available PyTorch device: CUDA GPU, Apple MPS, else CPU."""
+    import torch
+    if torch.cuda.is_available():
+        return torch.device("cuda")
+    if torch.backends.mps.is_available():
+        return torch.device("mps")
+    return torch.device("cpu")

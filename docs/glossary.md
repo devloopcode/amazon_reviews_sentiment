@@ -1,0 +1,15 @@
+# Glossary
+
+Plain-language definitions, each with a tiny example. New terms are added at every step.
+
+**Virtual environment (venv):** a private folder of Python packages for one project. *Example:* `.venv/` has pandas 3.1.2 for this project. Another project can have pandas 2.x without a conflict.
+
+**Pinned version:** an exact package version in `requirements.txt`. *Example:* `torch==2.15.0` instead of `torch`, so a future install doesn't silently get a different version.
+
+**Random seed:** a starting number for the random number generator, so "random" results repeat. *Example:* `np.random.seed(42); np.random.rand()` gives the same number every time.
+
+**GPU / CUDA / MPS:** a GPU does many small calculations in parallel, which makes neural nets much faster. CUDA is NVIDIA's GPU system. MPS is Apple's GPU system on M-series Macs. *Example:* on this Mac, `torch.backends.mps.is_available()` is `True`.
+
+**Editable install (`pip install -e .`):** installs our own code as a package but points at the source folder, so edits take effect without reinstalling. *Example:* change `config.SEED`, and the next `from reviews import config` sees the new value.
+
+**Data leakage:** information the model wouldn't have in real life sneaks into training or evaluation. *Example:* the same review sits in train and test, so the model is "graded" on something it memorized.

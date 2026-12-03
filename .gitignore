@@ -1,0 +1,21 @@
+# Data (large, re-downloadable) - never commit
+data/
+
+# Trained models (large binaries)
+models/*.joblib
+models/*.pt
+
+# Python / Jupyter
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.egg-info/
+.pytest_cache/
+
+# Credentials - never commit
+kaggle.json
+.env
+
+# OS
+.DS_Store
