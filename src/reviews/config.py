@@ -34,9 +34,14 @@ DEDUP_CONFLICT_RULE = "drop"   # groups whose copies disagree on Score are remov
 DEDUP_TEXT_MODE = "alnum"      # text-only dedup key: lowercase, letters + digits only
 DEDUP_FILE = INTERIM_DIR / "reviews_dedup.parquet"
 
+# ---------- Label and input (decided in Step 3b) ----------
+LABEL_SCHEME = "binary_drop3"   # 1-2 stars -> 1 (negative), 4-5 -> 0 (positive), 3 dropped
+LABEL_MAPPING = {1: 1, 2: 1, 4: 0, 5: 0}
+NEGATIVE_LABEL = 1              # the class we want to catch (used for precision/recall/F1/PR-AUC)
+TEXT_MODE = "text"              # model input = Text_clean only (no Summary)
+LABELED_FILE = INTERIM_DIR / "reviews_labeled.parquet"
+
 # ---------- Decided later (do not use before the step that sets them) ----------
-LABEL_MAPPING = None  # decided in Step 3b
-TEXT_FIELDS = None    # decided in Step 3b
 SPLIT_SIZES = None    # decided in Step 4
 
 

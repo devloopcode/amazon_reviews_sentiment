@@ -65,3 +65,54 @@ def text_length_summary(df: pd.DataFrame, column: str) -> pd.DataFrame:
         "words": s.str.split().str.len(),
     })
     return lengths.describe(percentiles=[0.01, 0.05, 0.25, 0.5, 0.75, 0.95, 0.99]).round(1)
+
+
+# ---------- Label and input text (options compared in Step 3b) ----------
+LABEL_SCHEMES = {
+    # scheme name -> {Score: label}; Scores not in the dict are dropped
+    "binary_drop3": {1: 1, 2: 1, 4: 0, 5: 0},          # 1 = negative (the class we want to catch)
+    "binary_3neg":  {1: 1, 2: 1, 3: 1, 4: 0, 5: 0},
+    "three_class":  {1: 0, 2: 0, 3: 1, 4: 2, 5: 2},    # 0 = negative, 1 = neutral, 2 = positive
+}
+
+
+def label_counts(df: pd.DataFrame, scheme: str) -> pd.DataFrame:
+    """Rows kept/dropped and class counts for one labelling scheme (nothing is changed)."""
+    labels = df["Score"].map(LABEL_SCHEMES[scheme])  # NaN where the Score is dropped
+    counts = labels.value_counts().sort_index()
+    out = pd.DataFrame({"count": counts.astype(int), "%": (counts / counts.sum() * 100).round(2)})
+    out.index = out.index.astype(int)
+    out.index.name = "label"
+    return out
+
+
+def build_input_text(df: pd.DataFrame, mode: str) -> pd.Series:
+    """Model input text. mode="text": Text_clean. mode="summary_text": Summary_clean + ". " + Text_clean.
+
+    A missing Summary contributes nothing (no placeholder words are invented).
+    """
+    if mode == "text":
+        return df["Text_clean"]
+    if mode == "summary_text":
+        summary = df["Summary_clean"].fillna("")  # only for joining; the column itself is unchanged
+        return (summary + ". ").where(summary != "", "") + df["Text_clean"]
+    raise ValueError(f"unknown mode: {mode}")
+
+
+def make_labeled(df: pd.DataFrame, scheme: str, text_mode: str) -> pd.DataFrame:
+    """Keep rows whose Score is in the scheme; add `text` (model input) and `label`.
+
+    Only `text` is a model input. Id/UserId/ProductId/Datetime/Score are kept for
+    EDA and split checks, never as features.
+    """
+    mapping = LABEL_SCHEMES[scheme]
+    kept = df[df["Score"].isin(mapping.keys())]
+    return pd.DataFrame({
+        "Id": kept["Id"],
+        "UserId": kept["UserId"],
+        "ProductId": kept["ProductId"],
+        "Datetime": kept["Datetime"],
+        "Score": kept["Score"],
+        "text": build_input_text(kept, text_mode),
+        "label": kept["Score"].map(mapping).astype("int64"),
+    }).reset_index(drop=True)

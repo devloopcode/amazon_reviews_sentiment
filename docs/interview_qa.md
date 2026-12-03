@@ -45,3 +45,11 @@ A: If a copy of a review is in train and another in test, the model is tested on
 
 **Q: What did you do when copies disagreed on the rating?**
 A: Identical text with different star ratings is label noise, and I can't know which rating is right. I counted those groups and removed them explicitly instead of keeping a random copy.
+
+## Step 3b — Label and input
+
+**Q: How did you define the label?**
+A: 1-2 stars = negative (label 1), 4-5 stars = positive (label 0), and 3 stars dropped because they're often mixed. I compared the alternatives with counts first. I list dropping 3 stars as a limitation, because the model never sees mixed reviews.
+
+**Q: Why didn't you use UserId or helpfulness as features?**
+A: Helpfulness votes arrive after a review is posted, so a new review doesn't have them. UserId would let the model memorize reviewers instead of reading: users with 10 or more reviews put about 90% of their reviews in one class, and that wouldn't generalize to new users.

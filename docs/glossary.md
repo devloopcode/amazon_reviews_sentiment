@@ -43,3 +43,9 @@ Plain-language definitions, each with a tiny example. New terms are added at eve
 **Near-duplicate:** texts that differ only in tiny ways like punctuation, case or spacing. *Example:* "cost-cutting" vs "cost cutting" in an otherwise identical review.
 
 **Label noise:** wrong or inconsistent labels. *Example:* the exact same review text stored once with 1 star and once with 5 stars.
+
+**Label (target):** the answer the model learns to predict. *Example:* 1-2 stars → label 1 (negative), 4-5 stars → label 0 (positive).
+
+**Feature:** an input the model uses to predict. *Example:* the words of the review text. Score is **not** a feature, because it's where the label comes from.
+
+**Target leakage:** a feature that contains the answer, or information that isn't available at prediction time. *Example:* feeding `Score` to the model, or helpfulness votes that only exist after other people read the review.
