@@ -25,3 +25,15 @@ Plain-language definitions, each with a tiny example. New terms are added at eve
 **Percentile:** the value below which a given % of the data falls. *Example:* the 95th percentile of review length is 218 words, so 95% of reviews have 218 words or fewer.
 
 **Class imbalance:** one class is much more common than the other. *Example:* 63.88% of reviews have 5 stars but only 9.19% have 1 star, so "always predict positive" looks accurate but is useless.
+
+**HTML tag:** web-page formatting code inside `< >`. *Example:* `<br />` means "line break". It isn't a word the customer wrote.
+
+**HTML entity:** a code for a special character. *Example:* `&quot;` means `"`, `&eacute;` means `é`, `&lt;` means `<`.
+
+**Regular expression (regex):** a pattern for finding text. *Example:* `<[^>]+>` matches "a `<`, then anything except `>`, then `>`", which is any HTML tag.
+
+**Stop words:** very common words (the, is, at...) often removed in text processing. *Example:* scikit-learn's list also contains "not", "no" and "never", which is why we don't remove stop words for sentiment.
+
+**Negation:** a word that flips meaning. *Example:* "good" vs "not good". Removing "not" flips the label.
+
+**Parquet:** a compressed, column-based file format. *Example:* unlike CSV, it remembers that `Datetime` is a date and `Score` is an integer, and it loads much faster.

@@ -23,3 +23,14 @@ A: 5-star reviews are 63.88%. 1-star (9.19%) and 2-star (5.24%) together are abo
 
 **Q: You found 0 duplicate rows. So no duplicates?**
 A: No. Every row has a unique `Id`, so a full-row check can't find copies of the same review posted under different product IDs. I checked for those separately on (UserId, ProfileName, Time, Text) and on the text alone.
+
+## Step 2 — Clean
+
+**Q: What preprocessing did you do on the text?**
+A: Minimal: I removed HTML tags (about 147k reviews had them, mostly `<br />`), decoded HTML entities and normalized whitespace. I kept case, punctuation and stop words for the stored text. Lowercasing happens inside the vectorizer, which is fitted on training data only.
+
+**Q: Why not remove stop words?**
+A: Standard lists like scikit-learn's contain "not", "no" and "never". Removing them turns "not good" into "good" and "No flavor at all" into "flavor", so the sentiment flips.
+
+**Q: How did you handle missing values?**
+A: I only counted them. `Text` had none, and `Summary` had 27. I didn't fill them with placeholders, because invented text could become a signal the model learns.
