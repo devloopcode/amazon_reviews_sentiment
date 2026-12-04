@@ -155,3 +155,15 @@ Plain-language definitions, each with a tiny example. New terms are added at eve
 **Generalization:** how well a model works on new data. *Example:* validation F1 0.846 and test F1 0.847 → our choices generalize to new reviewers.
 
 **Operating point:** a specific threshold and its precision/recall. *Example:* threshold 0.30 → precision 0.82, recall 0.88 on test.
+
+**Error analysis:** reading a sample of the model's mistakes and grouping them by cause. *Example:* 5 of 15 sampled test errors were reviews whose stars were about shipping or price, not the food.
+
+**Serialization (joblib):** saving a Python object to a file so it can be loaded later unchanged. *Example:* `joblib.dump(pipe, "models/classical_tfidf_logreg.joblib")` → `joblib.load(...)` gives the same predictions.
+
+**state_dict (PyTorch):** a dictionary of a model's weights by layer name. To reload, you build the same model in code, then call `load_state_dict`. *Example:* `{"embedding.weight": tensor(32752 × 100), ...}`.
+
+**Model metadata:** a file saved next to a model that says how it was made: library versions, data, split, threshold, scores. *Example:* `models/metadata.json` → `"threshold": 0.3013`.
+
+**Streamlit:** a Python library that turns a script into a small web app. *Example:* `st.text_area(...)` makes a text box, `st.button("Predict")` a button.
+
+**Smoke test:** a quick test that the whole thing runs without crashing and gives sensible output. *Example:* the app test pastes "Not worth the money..." and checks both models say NEGATIVE.

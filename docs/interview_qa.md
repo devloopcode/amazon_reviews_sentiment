@@ -134,7 +134,7 @@ A: No. On validation, TF-IDF + logistic regression had PR-AUC 0.919 and F1 0.846
 A: By comparing train-subset and validation metrics per epoch, measured the same way in eval mode. The CNN's training loss kept falling (0.389 → 0.139) while validation loss rose after epoch 3 (0.353 → 0.503). Early stopping on validation PR-AUC kept epoch 5.
 
 **Q: Why a CNN instead of an LSTM?**
-A: I timed both on my laptop's GPU. The BiLSTM needed about 1.9 s per batch (about 72 min per epoch), the CNN about 0.03 s. The CNN still captures local word order like "not worth it", at a cost I could afford.
+A: I timed both on my laptop's GPU (re-measured and saved in Step 13). The BiLSTM needed about 1.07 s per batch (about 41 min per epoch), the CNN about 0.04 s (about 87 s per epoch), so the BiLSTM was 28× slower. The CNN still captures local word order like "not worth it", at a cost I could afford.
 
 ## Step 12 — Final test evaluation
 
@@ -146,3 +146,14 @@ A: Duplicates were removed before splitting, the split is grouped by user, every
 
 **Q: Is your model overfitting?**
 A: It fits training data very closely (train PR-AUC 0.997 vs 0.919 validation), but validation and test are stable, so it generalizes to new reviewers. That gap suggests stronger regularization or more data might help a little.
+
+## Step 13 — Error analysis, saving the model, demo app
+
+**Q: What kinds of mistakes does your model make?**
+A: I read a seeded random sample of 15 test errors and gave each one cause. The most common: the star rating was about price, shipping or the seller rather than the food (5), and mixed reviews with praise and a complaint together (4). Others were factual complaints with no negative words, off-topic messages, sarcasm, and negative words used positively. It's a small hand-labeled sample, not a statistic, and I didn't change the model after seeing test errors.
+
+**Q: How did you save your models?**
+A: The sklearn pipeline (TF-IDF + logistic regression) with joblib. The CNN as a state_dict plus its vocabulary and a config file (architecture, max length, threshold), because a PyTorch model is rebuilt from code and then gets its weights. I reloaded both and checked they reproduce the validation probabilities exactly (max difference 0). A metadata.json written by code stores the library versions, split, thresholds and test metrics.
+
+**Q: How does the demo work?**
+A: A Streamlit app loads the saved models once, applies the same cleaning as training, and shows P(negative) and the label from both models, plus the words that pushed the TF-IDF model (TF-IDF value × coefficient). Two pytest tests run the app headless with Streamlit's AppTest.

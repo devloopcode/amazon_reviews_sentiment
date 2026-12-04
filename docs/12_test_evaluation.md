@@ -46,7 +46,7 @@ Figures: `figures/12_1_confusion_matrices_test.png`, `figures/12_2_pr_curves_tes
 ## What the results mean
 - **Final result:** on reviews from unseen users, the TF-IDF + logistic regression model catches **87.5% of negative reviews**, and **82.1% of its flags are correct** (F1 0.847, PR-AUC 0.924), vs 0 caught by the majority baseline.
 - **Validation and test agree closely** (F1 0.846 vs 0.847, PR-AUC 0.919 vs 0.924). Test is slightly *higher*, by +0.004 PR-AUC. That's too small to suggest leakage (we checked for duplicates and user overlap across splits in Steps 3-4), so our validation-based choices carried over to new reviewers.
-- **There is a train → validation gap:** the classical model's train PR-AUC is 0.997 vs 0.919 on validation. With C=8 and about 919k features it fits training reviews almost perfectly. It still generalizes well, since validation and test are stable, but the gap means more data or stronger regularization might help a little.
+- **There is a train → validation gap:** the classical model's train PR-AUC is 0.997 vs 0.919 on validation. With C=8 and 918,981 TF-IDF terms (counted from the saved model in Step 13) it fits training reviews almost perfectly. It still generalizes well, since validation and test are stable, but the gap means more data or stronger regularization might help a little.
 - **The CNN is consistently second** on every split. The classical model remains the main model: better, faster and explainable.
 - **The test set has now been used. It must not be used to change anything.** Any further change would need a new, untouched test set.
 

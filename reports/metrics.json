@@ -621,5 +621,54 @@
       "f1": 0.0,
       "pr_auc": 0.1568
     }
-  ]
+  ],
+  "dataset": {
+    "raw_rows": 568454,
+    "after_dedup_rows": 392920,
+    "labeled_rows_3_stars_dropped": 363225,
+    "split_rows": {
+      "train": 290579,
+      "val": 36323,
+      "test": 36323
+    },
+    "share_negative": {
+      "train": 0.1567,
+      "val": 0.1567,
+      "test": 0.1568
+    },
+    "date_range": [
+      "1999-10-08",
+      "2012-10-26"
+    ],
+    "removed_as_duplicates": 175534,
+    "removed_3_star": 29695
+  },
+  "step12_test_confusion": {
+    "classical: TF-IDF + logreg": {
+      "caught (TP)": 4983,
+      "missed (FN)": 711,
+      "false alarms (FP)": 1086,
+      "correct positives (TN)": 29543
+    },
+    "NN2: 1D-CNN + dropout": {
+      "caught (TP)": 4715,
+      "missed (FN)": 979,
+      "false alarms (FP)": 1032,
+      "correct positives (TN)": 29597
+    }
+  },
+  "step11_speed_benchmark": {
+    "device": "mps",
+    "batch_size": 128,
+    "seq_len": 212,
+    "batches_per_epoch": 2271,
+    "1D-CNN": {
+      "s_per_batch": 0.0383,
+      "est_s_per_epoch": 87
+    },
+    "BiLSTM": {
+      "s_per_batch": 1.0724,
+      "est_s_per_epoch": 2435
+    }
+  }
 }

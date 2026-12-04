@@ -117,3 +117,10 @@ DL_DROPOUT = 0.5
 
 # ---------- Final test evaluation (Step 12) ----------
 TEST_PREDICTIONS_FILE = PROCESSED_DIR / "test_predictions.parquet"   # written ONCE; re-runs reuse it
+
+# ---------- Saved models (Step 13) ----------
+CLASSICAL_MODEL_FILE = MODELS_DIR / "classical_tfidf_logreg.joblib"
+CNN_STATE_FILE = MODELS_DIR / "cnn_state_dict.pt"
+CNN_VOCAB_FILE = MODELS_DIR / "cnn_vocab.json"
+CNN_CONFIG_FILE = MODELS_DIR / "cnn_config.json"
+METADATA_FILE = MODELS_DIR / "metadata.json"

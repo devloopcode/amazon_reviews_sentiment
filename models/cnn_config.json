@@ -1,0 +1,14 @@
+{
+  "vocab_size": 32752,
+  "embed_dim": 100,
+  "n_filters": 100,
+  "kernel_sizes": [
+    3,
+    4,
+    5
+  ],
+  "dropout": 0.5,
+  "max_len": 212,
+  "threshold": 0.7343,
+  "best_epoch": 5
+}

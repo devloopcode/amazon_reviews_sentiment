@@ -1,0 +1,93 @@
+{
+  "created": "2026-12-04",
+  "versions": {
+    "python": "3.13.7",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  },
+  "task": "binary sentiment: 1 = negative (1-2 stars), 0 = positive (4-5 stars); 3 stars dropped; input = review text only",
+  "data": {
+    "source": "Amazon Fine Food Reviews (Stanford SNAP, Kaggle), CC0: Public Domain",
+    "raw_rows": 568454,
+    "after_dedup_rows": 392920,
+    "labeled_rows_3_stars_dropped": 363225,
+    "split_rows": {
+      "train": 290579,
+      "val": 36323,
+      "test": 36323
+    },
+    "share_negative": {
+      "train": 0.1567,
+      "val": 0.1567,
+      "test": 0.1568
+    },
+    "date_range": [
+      "1999-10-08",
+      "2012-10-26"
+    ],
+    "removed_as_duplicates": 175534,
+    "removed_3_star": 29695
+  },
+  "split": {
+    "strategy": "grouped_by_user",
+    "group_col": "UserId",
+    "folds": 10,
+    "seed": 42
+  },
+  "classical": {
+    "file": "classical_tfidf_logreg.joblib",
+    "tfidf": {
+      "ngram_range": "(1, 2)",
+      "min_df": "2",
+      "max_features": "None"
+    },
+    "n_terms": 918981,
+    "classifier": "LogisticRegression(liblinear)",
+    "params": {
+      "C": 8.0
+    },
+    "threshold": 0.3013,
+    "threshold_rule": "max F1 on validation",
+    "test_metrics": {
+      "threshold": 0.3013,
+      "precision": 0.8211,
+      "recall": 0.8751,
+      "f1": 0.8472,
+      "pr_auc": 0.9236,
+      "accuracy": 0.9505,
+      "predicted_negative": 6069.0
+    }
+  },
+  "cnn": {
+    "files": [
+      "cnn_state_dict.pt",
+      "cnn_vocab.json",
+      "cnn_config.json"
+    ],
+    "vocab_size": 32752,
+    "embed_dim": 100,
+    "n_filters": 100,
+    "kernel_sizes": [
+      3,
+      4,
+      5
+    ],
+    "dropout": 0.5,
+    "max_len": 212,
+    "threshold": 0.7343,
+    "best_epoch": 5,
+    "threshold_rule": "max F1 on validation",
+    "test_metrics": {
+      "threshold": 0.7343,
+      "precision": 0.8204,
+      "recall": 0.8281,
+      "f1": 0.8242,
+      "pr_auc": 0.8984,
+      "accuracy": 0.9446,
+      "predicted_negative": 5747.0
+    }
+  },
+  "test_set_note": "evaluated once; thresholds chosen on validation; predictions cached in data/processed/test_predictions.parquet"
+}
