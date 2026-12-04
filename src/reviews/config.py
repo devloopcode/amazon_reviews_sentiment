@@ -94,3 +94,13 @@ CLASSICAL_BEST_PARAMS = {
 # under "step8_threshold_validation" -> read it from there, don't retype it.
 CLASSICAL_FINAL_MODEL = "logreg"
 CLASSICAL_THRESHOLD_RULE = "max_f1_validation"
+
+# ---------- Deep learning data (Step 9) ----------
+DL_TOKEN_PATTERN = r"[a-z0-9]+(?:'[a-z]+)?|[!?]"   # words (with "don't"), numbers, and ! ? as tokens
+DL_MIN_FREQ = 5            # a word needs >= 5 occurrences in TRAIN to get its own id
+DL_MAX_VOCAB = 50_000      # upper limit (incl. <pad>, <unk>)
+DL_MAX_LEN_PERCENTILE = 95 # max sequence length = this percentile of TRAIN token lengths
+DL_BATCH_SIZE = 128
+PAD, UNK = "<pad>", "<unk>"
+PAD_ID, UNK_ID = 0, 1
+VOCAB_FILE = PROCESSED_DIR / "vocab.json"

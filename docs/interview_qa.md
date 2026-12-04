@@ -102,3 +102,11 @@ A: The strongest negative features were phrases like "not worth", "not recommend
 
 **Q: What kinds of errors does it make?**
 A: In a hand-read sample of 15 validation errors, the most common causes were mixed reviews (praise and complaint together), mild complaints without negative words, and label noise where the text contradicts the stars. These are mostly limits of star ratings as labels, not bugs.
+
+## Step 9 — Deep learning data pipeline
+
+**Q: How did you prepare text for the neural network?**
+A: Lowercased tokenization into words, numbers and !/?. A vocabulary of about 33k tokens from the training set only (min frequency 5), with <pad>=0 and <unk>=1. A max length of 212 tokens (95th percentile of training lengths). A PyTorch Dataset with a collate function that pads each batch to its longest review.
+
+**Q: How did you avoid leakage in the deep learning pipeline?**
+A: Everything learned from data comes from train only: the vocabulary, the max length, and later the class weights. Validation is only encoded, and its unknown words become <unk> (0.56% of tokens). Only the training loader shuffles, and the test loader isn't built until the final evaluation.

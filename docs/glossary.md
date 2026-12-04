@@ -107,3 +107,17 @@ Plain-language definitions, each with a tiny example. New terms are added at eve
 **Coefficient (weight):** how strongly a feature pushes the prediction. In our model, positive = toward negative review. *Example:* "not worth" +17.48, "great" −24.70.
 
 **Label noise:** a label that doesn't match the content. *Example:* "Very disappointed in the raise in price" with 5 stars.
+
+**Token / tokenization:** the units a model reads, and the act of splitting text into them. *Example:* "Don't buy!" → ["don't", "buy", "!"].
+
+**`<pad>` / `<unk>`:** special tokens. `<pad>` (id 0) fills empty space in a batch. `<unk>` (id 1) stands for any word not in the vocabulary. *Example:* "disgusting" → `<unk>` if it wasn't in the training vocabulary.
+
+**Padding / truncation:** padding adds `<pad>` so all reviews in a batch have the same length. Truncation cuts reviews longer than `max_len`. *Example:* `max_len=212` cuts 4.95% of training reviews.
+
+**Embedding:** a learned table with one vector per token id. *Example:* id 3 → a vector of 4 numbers that changes during training.
+
+**Batch:** a group of examples processed together. *Example:* 128 reviews → `input_ids` of shape (128, longest length in the batch).
+
+**Dataset / DataLoader / collate_fn (PyTorch):** a Dataset returns one example, a DataLoader groups examples into shuffled or ordered batches, and collate_fn decides how to stack them (here: pad).
+
+**MPS:** Apple's GPU backend for PyTorch on M-series Macs. *Example:* `device = mps:0`.
