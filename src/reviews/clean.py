@@ -84,3 +84,22 @@ def tag_counts(s: pd.Series) -> pd.Series:
 def entity_counts(s: pd.Series) -> pd.Series:
     """Which HTML entities appear, and how often (e.g. &quot;)."""
     return s.str.findall(ENTITY_RE).explode().dropna().value_counts()
+
+
+# ---------- Word / n-gram counting (for EDA plots only) ----------
+NEGATIONS = {"not", "no", "nor", "never", "cannot"}
+# Lowercase words of 2+ letters, keeping apostrophes so "don't" stays one token.
+WORD_PATTERN = r"(?u)\b[a-z][a-z']+\b"
+
+
+def top_ngrams(texts: pd.Series, ngram: int = 1, n: int = 20, stop_words=None, min_df: int = 5) -> pd.Series:
+    """The n most frequent n-grams in `texts` (total count over all texts).
+
+    Used ONLY for EDA plots. The models never remove stop words.
+    """
+    from sklearn.feature_extraction.text import CountVectorizer
+
+    vec = CountVectorizer(lowercase=True, token_pattern=WORD_PATTERN, ngram_range=(ngram, ngram),
+                          stop_words=list(stop_words) if stop_words else None, min_df=min_df)
+    counts = vec.fit_transform(texts).sum(axis=0).A1
+    return pd.Series(counts, index=vec.get_feature_names_out()).nlargest(n)

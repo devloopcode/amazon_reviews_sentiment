@@ -61,3 +61,11 @@ A: 80/10/10 into train, validation and test, stratified so each has about 15.7% 
 
 **Q: Why consider grouping by user?**
 A: With a random split, about 42% of test reviews came from users who also had reviews in train, so the model could partly recognize writers. Grouping by UserId removes that overlap, so the test score reflects new customers.
+
+## Step 5 — EDA
+
+**Q: What did you learn from EDA?**
+A: On the training set only: 15.7% negatives. Negative reviews are slightly longer (median 63 vs 54 words). The top words are mostly topic words shared by both classes, while the top bigrams in negative reviews are negations like "not good", "not worth" and "not recommend". 78.6% of reviews are from 2010-2012, and the share of negatives rose over time.
+
+**Q: Why EDA on the training set only?**
+A: Plots influence decisions like the max sequence length or which features to use. Looking at validation or test would leak their information into those decisions and make the final score optimistic.

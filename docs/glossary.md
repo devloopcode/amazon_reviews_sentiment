@@ -55,3 +55,11 @@ Plain-language definitions, each with a tiny example. New terms are added at eve
 **Stratified split:** a split that keeps the class % the same in every part. *Example:* train, val and test all have about 15.67% negatives.
 
 **Grouped split:** a split where all rows of one group (here: one user) stay together in one part. *Example:* if user A has 20 reviews, all 20 go to train, or all to val, or all to test.
+
+**EDA (exploratory data analysis):** looking at data with plots and summaries before modeling. *Example:* a histogram showing most reviews are under 100 words.
+
+**n-gram / bigram:** a sequence of n neighboring words. A bigram has 2. *Example:* "not good" is a bigram. "good" alone is a unigram.
+
+**Long tail:** a few values far larger than most. *Example:* the median review is 54-63 words, but a few have over 2,000.
+
+**Normalized histogram:** bar heights shown as % of each group instead of raw counts, so groups of different sizes can be compared. *Example:* 245,031 positive vs 45,548 negative reviews. In raw counts the negative bars would look tiny, but in % per class both shapes can be compared.
