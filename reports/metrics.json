@@ -512,5 +512,114 @@
         "dropout": 0.5
       }
     }
-  }
+  },
+  "step12_test": {
+    "split": "test",
+    "n_reviews": 36323,
+    "share_negative": 0.1568,
+    "note": "evaluated once; thresholds chosen on validation; predictions cached in data/processed/test_predictions.parquet",
+    "models": {
+      "majority (baseline)": {
+        "threshold": NaN,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "pr_auc": 0.1568,
+        "accuracy": 0.8432,
+        "predicted_negative": 0.0
+      },
+      "classical: TF-IDF + logreg": {
+        "threshold": 0.3013,
+        "precision": 0.8211,
+        "recall": 0.8751,
+        "f1": 0.8472,
+        "pr_auc": 0.9236,
+        "accuracy": 0.9505,
+        "predicted_negative": 6069.0
+      },
+      "NN2: 1D-CNN + dropout": {
+        "threshold": 0.7343,
+        "precision": 0.8204,
+        "recall": 0.8281,
+        "f1": 0.8242,
+        "pr_auc": 0.8984,
+        "accuracy": 0.9446,
+        "predicted_negative": 5747.0
+      }
+    }
+  },
+  "step12_train_val_test": [
+    {
+      "model": "classical: TF-IDF + logreg",
+      "split": "train",
+      "precision": 0.9462,
+      "recall": 0.9923,
+      "f1": 0.9687,
+      "pr_auc": 0.997
+    },
+    {
+      "model": "classical: TF-IDF + logreg",
+      "split": "val",
+      "precision": 0.8213,
+      "recall": 0.8725,
+      "f1": 0.8461,
+      "pr_auc": 0.9193
+    },
+    {
+      "model": "classical: TF-IDF + logreg",
+      "split": "test",
+      "precision": 0.8211,
+      "recall": 0.8751,
+      "f1": 0.8472,
+      "pr_auc": 0.9236
+    },
+    {
+      "model": "NN2: 1D-CNN + dropout",
+      "split": "train",
+      "precision": 0.8875,
+      "recall": 0.9284,
+      "f1": 0.9075,
+      "pr_auc": 0.9612
+    },
+    {
+      "model": "NN2: 1D-CNN + dropout",
+      "split": "val",
+      "precision": 0.8259,
+      "recall": 0.8177,
+      "f1": 0.8218,
+      "pr_auc": 0.8941
+    },
+    {
+      "model": "NN2: 1D-CNN + dropout",
+      "split": "test",
+      "precision": 0.8204,
+      "recall": 0.8281,
+      "f1": 0.8242,
+      "pr_auc": 0.8984
+    },
+    {
+      "model": "majority (baseline)",
+      "split": "train",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "pr_auc": 0.1567
+    },
+    {
+      "model": "majority (baseline)",
+      "split": "val",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "pr_auc": 0.1567
+    },
+    {
+      "model": "majority (baseline)",
+      "split": "test",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "pr_auc": 0.1568
+    }
+  ]
 }

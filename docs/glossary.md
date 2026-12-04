@@ -149,3 +149,9 @@ Plain-language definitions, each with a tiny example. New terms are added at eve
 **1D convolution (text CNN):** a filter that slides over the word vectors, 3-5 words at a time, and fires on useful phrases. Max-pooling keeps its strongest match. *Example:* a filter could learn to fire on "not worth it" anywhere in a review.
 
 **`model.train()` / `model.eval()` / `torch.no_grad()`:** train mode turns dropout on. Eval mode turns it off. `no_grad` skips gradient bookkeeping during evaluation (faster, less memory).
+
+**Held-out test set:** data kept aside until the very end and used once for the final, honest score. *Example:* 36,323 reviews from users not in train or validation.
+
+**Generalization:** how well a model works on new data. *Example:* validation F1 0.846 and test F1 0.847 → our choices generalize to new reviewers.
+
+**Operating point:** a specific threshold and its precision/recall. *Example:* threshold 0.30 → precision 0.82, recall 0.88 on test.

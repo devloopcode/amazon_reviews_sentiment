@@ -135,3 +135,14 @@ A: By comparing train-subset and validation metrics per epoch, measured the same
 
 **Q: Why a CNN instead of an LSTM?**
 A: I timed both on my laptop's GPU. The BiLSTM needed about 1.9 s per batch (about 72 min per epoch), the CNN about 0.03 s. The CNN still captures local word order like "not worth it", at a cost I could afford.
+
+## Step 12 — Final test evaluation
+
+**Q: What are your final results?**
+A: On a held-out test set of 36,323 reviews from users not seen in training or validation, TF-IDF + logistic regression got F1 0.847, precision 0.821, recall 0.875 and PR-AUC 0.924 for the negative class, with a threshold fixed on validation. The majority baseline has F1 0 and PR-AUC 0.157. The best neural net, a 1D-CNN, got F1 0.824 and PR-AUC 0.898.
+
+**Q: How do you know the test score is honest?**
+A: Duplicates were removed before splitting, the split is grouped by user, every learned setting was fitted on train, all tuning and thresholds used CV or validation, and the test set was scored once, with predictions cached so re-runs can't change decisions. Validation and test agree within 0.005.
+
+**Q: Is your model overfitting?**
+A: It fits training data very closely (train PR-AUC 0.997 vs 0.919 validation), but validation and test are stable, so it generalizes to new reviewers. That gap suggests stronger regularization or more data might help a little.

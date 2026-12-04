@@ -114,3 +114,6 @@ DL_SELECT_METRIC = "pr_auc"
 DL_CNN_FILTERS = 100       # per kernel size
 DL_CNN_KERNELS = (3, 4, 5)
 DL_DROPOUT = 0.5
+
+# ---------- Final test evaluation (Step 12) ----------
+TEST_PREDICTIONS_FILE = PROCESSED_DIR / "test_predictions.parquet"   # written ONCE; re-runs reuse it

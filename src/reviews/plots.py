@@ -239,3 +239,51 @@ def training_curves(history: pd.DataFrame, best_epoch: int, title: str):
     fig.suptitle(title, fontweight="bold", color=TEXT)
     fig.tight_layout()
     return fig
+
+
+SERIES = ["#257de0", "#6a4ce2"]   # model 1 / model 2 in comparison plots (not class colors)
+
+
+def confusion_matrices(cms: dict, split_name="test"):
+    """One 2x2 confusion matrix per model, with counts and % of the true class (row)."""
+    from matplotlib.colors import LinearSegmentedColormap
+    cmap = LinearSegmentedColormap.from_list("blues", ["#eef4fc", "#1f5fae"])
+    fig, axes = plt.subplots(1, len(cms), figsize=(5.6 * len(cms), 4.4))
+    axes = np.atleast_1d(axes)
+    for ax, (name, cm) in zip(axes, cms.items()):
+        values = cm.to_numpy()
+        row_pct = values / values.sum(axis=1, keepdims=True) * 100
+        ax.imshow(row_pct, cmap=cmap, vmin=0, vmax=100)
+        for i in range(2):
+            for j in range(2):
+                ax.text(j, i, f"{values[i, j]:,}\n({row_pct[i, j]:.1f}% of row)", ha="center", va="center",
+                        fontsize=10, color="white" if row_pct[i, j] > 60 else TEXT)
+        ax.set_xticks([0, 1], ["predicted\nnegative", "predicted\npositive"])
+        ax.set_yticks([0, 1], ["true\nnegative", "true\npositive"])
+        ax.grid(False)
+        ax.set_title(name, fontsize=11)
+    fig.suptitle(f"Confusion matrices on the {split_name} set (thresholds chosen on validation)", fontweight="bold", color=TEXT)
+    fig.tight_layout()
+    return fig
+
+
+def pr_curves_compare(curves: dict, prevalence: float, split_name="test"):
+    """PR curves of several models on one axis, each with its chosen-threshold point.
+
+    curves: {name: (pr_table DataFrame, chosen threshold)}
+    """
+    fig, ax = plt.subplots(figsize=(7.5, 5.2))
+    for (name, (pr, thr)), color in zip(curves.items(), SERIES):
+        ax.plot(pr["recall"], pr["precision"], color=color, linewidth=2, label=name)
+        row = pr.iloc[(pr["threshold"] - thr).abs().argmin()]
+        ax.plot(row["recall"], row["precision"], marker="o", markersize=9, color=color, markerfacecolor="white",
+                markeredgewidth=2, linestyle="none",
+                label=f"  threshold {thr:.2f}: P={row['precision']:.2f}, R={row['recall']:.2f}")
+    ax.axhline(prevalence, color=TEXT_2, linestyle="--", linewidth=1, label=f"random model (precision = {prevalence:.3f})")
+    ax.set_xlim(0, 1.01); ax.set_ylim(0, 1.03)
+    ax.set_xlabel("Recall (share of negative reviews caught)")
+    ax.set_ylabel("Precision (share of flags that are correct)")
+    ax.set_title(f"Precision-recall curves on the {split_name} set")
+    ax.legend(frameon=False, fontsize=8, loc="lower left")
+    fig.tight_layout()
+    return fig
