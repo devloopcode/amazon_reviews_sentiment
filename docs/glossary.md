@@ -77,3 +77,21 @@ Plain-language definitions, each with a tiny example. New terms are added at eve
 **Pipeline (scikit-learn):** chains preprocessing and a model into one object, so `fit` learns both from the same (training) data. *Example:* `Pipeline([("tfidf", vectorizer), ("clf", LogisticRegression())])`.
 
 **Out-of-vocabulary (OOV) word:** a word in new text that the model never saw in training. *Example:* 0.85% of validation word tokens are OOV.
+
+**Baseline:** a simple reference model that a real model must beat. *Example:* "always positive" scores F1 0.0 and PR-AUC 0.157 on validation.
+
+**Precision (negative class):** of the reviews flagged as negative, the share that really are. *Example:* flag 3, 2 correct → 0.667.
+
+**Recall (negative class):** of the truly negative reviews, the share we caught. *Example:* 3 negatives, caught 2 → 0.667.
+
+**F1 score:** the harmonic mean of precision and recall, high only if both are high. *Example:* precision 0.9 and recall 0.1 → F1 0.18, not 0.5.
+
+**PR-AUC (average precision):** the area under the precision-recall curve over all thresholds. It measures how well the model ranks negatives above positives. A random model scores the share of negatives. *Example:* 0.157 random vs 0.919 for our best model.
+
+**Cross-validation (k-fold):** split the training set into k parts, train on k−1 and test on the remaining 1, k times, then average. *Example:* 3 folds → 3 scores → mean ± std.
+
+**Regularization / C:** a penalty that keeps the model simple. In scikit-learn, **small C = strong penalty**. *Example:* C=0.5 gave PR-AUC 0.887, C=8 gave 0.913.
+
+**class_weight="balanced":** errors on the rare class cost more during training. *Example:* with 15.7% negatives, a missed negative counts about 5.4× more than a false alarm.
+
+**Logistic regression / Linear SVM / Naive Bayes:** linear models that give each feature (word) a weight. Logistic regression outputs probabilities, a linear SVM outputs a margin score, and Naive Bayes uses word probabilities per class.

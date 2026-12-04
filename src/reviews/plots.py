@@ -126,3 +126,31 @@ def reviews_per_year(df: pd.DataFrame):
     ax2.set_ylim(0, max(40, pct_neg.max() * 1.15))
     fig.tight_layout()
     return fig, table, pct_neg
+
+
+def model_comparison(table: pd.DataFrame, prevalence: float, baselines=("majority", "rule"), split_name="validation"):
+    """F1 and PR-AUC per model (horizontal bars). Baselines in gray, on the same axes.
+
+    table: index = model name, columns include 'f1' and 'pr_auc'.
+    prevalence: share of negatives = PR-AUC of a random model (dashed line).
+    """
+    t = table.sort_values("pr_auc")
+    colors = [NEUTRAL_COLOR if any(b in name for b in baselines) else POS_COLOR for name in t.index]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 0.45 * len(t) + 1.6), sharey=True)
+    for ax, col, title in ((axes[0], "f1", "F1 (negative class, default threshold)"), (axes[1], "pr_auc", "PR-AUC (negative class)")):
+        bars = ax.barh(t.index, t[col], color=colors, height=0.6)
+        for b, v in zip(bars, t[col]):
+            ax.annotate(f"{v:.3f}", (v, b.get_y() + b.get_height() / 2), xytext=(4, 0),
+                        textcoords="offset points", va="center", fontsize=9)
+        ax.set_xlim(0, 1.08)
+        ax.set_title(title)
+        ax.set_xlabel(f"Score on {split_name} set (0 to 1)")
+        ax.grid(axis="y", visible=False)
+    axes[1].axvline(prevalence, color=TEXT_2, linestyle="--", linewidth=1)
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+    fig.legend(handles=[Patch(color=NEUTRAL_COLOR, label="baseline"), Patch(color=POS_COLOR, label="TF-IDF model"),
+                        Line2D([], [], color=TEXT_2, linestyle="--", label=f"random model PR-AUC = {prevalence:.3f}")],
+               loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.02))
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    return fig

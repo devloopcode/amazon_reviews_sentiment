@@ -80,3 +80,14 @@ A: Unigrams lose word order, so "not good" is just "not" + "good". Bigrams make 
 
 **Q: How did you avoid leakage in preprocessing?**
 A: The vectorizer is inside a scikit-learn Pipeline, so its vocabulary and IDF weights are learned only from the training data, or from the training folds during cross-validation. Validation and test are only transformed.
+
+## Step 7 — Baselines and classical models
+
+**Q: What were your baselines and how much did the model beat them?**
+A: A majority-class baseline (always positive): 84.3% accuracy, but recall 0 and PR-AUC 0.157. A 22-word negative-keyword rule: F1 0.47, PR-AUC 0.35. TF-IDF + logistic regression reached a validation F1 of 0.83-0.84 and PR-AUC of 0.919.
+
+**Q: How did you tune hyperparameters?**
+A: Grouped, stratified 3-fold cross-validation on the training set (grouped by user), with TF-IDF refitted on each fold's training part. I tuned n-gram range, min_df and C, selected on mean PR-AUC, then refit on all of train and checked once on validation. Bigrams were the biggest gain (0.853 → 0.913 CV PR-AUC).
+
+**Q: Did class_weight="balanced" help?**
+A: It barely changed PR-AUC (0.917 vs 0.919) but shifted the trade-off: recall went from 0.78 to 0.86 and precision from 0.89 to 0.82. It mostly acts like moving the threshold, so I chose the threshold explicitly on validation instead.

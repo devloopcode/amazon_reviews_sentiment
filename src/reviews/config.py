@@ -76,3 +76,15 @@ TFIDF_MIN_DF = 5                  # ignore terms in fewer than 5 training review
 TFIDF_MAX_FEATURES = 200_000      # keep the 200k most frequent terms (memory limit on 8 GB RAM)
 # A token = a letter/digit followed by letters/digits/apostrophes: keeps "don't", "5", "i".
 TFIDF_TOKEN_PATTERN = r"(?u)\b\w[\w']*\b"
+
+# ---------- Classical models (Step 7) ----------
+CV_FOLDS = 3          # StratifiedGroupKFold on train, grouped by UserId (same idea as the split)
+CV_SELECT_METRIC = "pr_auc"   # threshold-free; the decision threshold is chosen in Step 8
+# Chosen by grouped 3-fold CV on train (Step 7, selected on mean PR-AUC):
+CLASSICAL_TFIDF_PARAMS = dict(ngram_range=(1, 2), min_df=2, max_features=None)
+CLASSICAL_BEST_PARAMS = {
+    "logreg": {"C": 8.0},
+    "logreg_balanced": {"C": 32.0},
+    "linear_svc_balanced": {"C": 1.0},
+    "complement_nb": {"alpha": 0.1},
+}

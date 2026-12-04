@@ -1,0 +1,397 @@
+{
+  "step7_validation": {
+    "split": "validation",
+    "threshold": "default (0.5 probability / 0 decision value)",
+    "n_reviews": 36323,
+    "share_negative": 0.1567,
+    "tfidf_setting": {
+      "name": "1-2-gram, min_df=2, no cap",
+      "ngram_range": "(1, 2)",
+      "min_df": "2",
+      "max_features": "None"
+    },
+    "models": {
+      "majority (baseline)": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "pr_auc": 0.1567,
+        "accuracy": 0.8433,
+        "predicted_negative": 0.0
+      },
+      "negative-word rule (baseline)": {
+        "precision": 0.4924,
+        "recall": 0.453,
+        "f1": 0.4719,
+        "pr_auc": 0.3511,
+        "accuracy": 0.8411,
+        "predicted_negative": 5238.0
+      },
+      "logreg {'C': 8.0}": {
+        "precision": 0.8928,
+        "recall": 0.7794,
+        "f1": 0.8322,
+        "pr_auc": 0.9193,
+        "accuracy": 0.9507,
+        "predicted_negative": 4970.0
+      },
+      "logreg_balanced {'C': 32.0}": {
+        "precision": 0.8227,
+        "recall": 0.8591,
+        "f1": 0.8405,
+        "pr_auc": 0.917,
+        "accuracy": 0.9489,
+        "predicted_negative": 5945.0
+      },
+      "linear_svc_balanced {'C': 1.0}": {
+        "precision": 0.8159,
+        "recall": 0.8625,
+        "f1": 0.8385,
+        "pr_auc": 0.9162,
+        "accuracy": 0.9479,
+        "predicted_negative": 6018.0
+      },
+      "complement_nb {'alpha': 0.1}": {
+        "precision": 0.7414,
+        "recall": 0.8438,
+        "f1": 0.7893,
+        "pr_auc": 0.8582,
+        "accuracy": 0.9294,
+        "predicted_negative": 6480.0
+      }
+    }
+  },
+  "step7_cv": {
+    "folds": 3,
+    "grouped_by": "UserId",
+    "select_metric": "pr_auc",
+    "stage1": [
+      {
+        "vectorizer": "1-2-gram, min_df=2, no cap",
+        "model": "logreg_balanced",
+        "params": "{'C': 8.0}",
+        "n_terms": 695330,
+        "pr_auc_mean": 0.9133,
+        "pr_auc_std": 0.0016,
+        "f1_mean": 0.8338,
+        "f1_std": 0.0011,
+        "precision_mean": 0.7963,
+        "recall_mean": 0.875
+      },
+      {
+        "vectorizer": "1-2-gram, min_df=5, no cap",
+        "model": "logreg_balanced",
+        "params": "{'C': 8.0}",
+        "n_terms": 281294,
+        "pr_auc_mean": 0.913,
+        "pr_auc_std": 0.0016,
+        "f1_mean": 0.8324,
+        "f1_std": 0.0015,
+        "precision_mean": 0.7915,
+        "recall_mean": 0.8778
+      },
+      {
+        "vectorizer": "1-2-gram, min_df=5, 200k",
+        "model": "logreg_balanced",
+        "params": "{'C': 8.0}",
+        "n_terms": 200000,
+        "pr_auc_mean": 0.9126,
+        "pr_auc_std": 0.0015,
+        "f1_mean": 0.8312,
+        "f1_std": 0.0017,
+        "precision_mean": 0.7886,
+        "recall_mean": 0.8787
+      },
+      {
+        "vectorizer": "1-2-gram, min_df=10, no cap",
+        "model": "logreg_balanced",
+        "params": "{'C': 8.0}",
+        "n_terms": 154950,
+        "pr_auc_mean": 0.912,
+        "pr_auc_std": 0.0015,
+        "f1_mean": 0.8303,
+        "f1_std": 0.0019,
+        "precision_mean": 0.786,
+        "recall_mean": 0.88
+      },
+      {
+        "vectorizer": "1-2-gram, min_df=10, no cap",
+        "model": "logreg_balanced",
+        "params": "{'C': 2.0}",
+        "n_terms": 154950,
+        "pr_auc_mean": 0.9082,
+        "pr_auc_std": 0.0016,
+        "f1_mean": 0.8178,
+        "f1_std": 0.0026,
+        "precision_mean": 0.7474,
+        "recall_mean": 0.9029
+      },
+      {
+        "vectorizer": "1-2-gram, min_df=5, 200k",
+        "model": "logreg_balanced",
+        "params": "{'C': 2.0}",
+        "n_terms": 200000,
+        "pr_auc_mean": 0.9081,
+        "pr_auc_std": 0.0016,
+        "f1_mean": 0.8183,
+        "f1_std": 0.0027,
+        "precision_mean": 0.7491,
+        "recall_mean": 0.9017
+      },
+      {
+        "vectorizer": "1-2-gram, min_df=5, no cap",
+        "model": "logreg_balanced",
+        "params": "{'C': 2.0}",
+        "n_terms": 281294,
+        "pr_auc_mean": 0.9077,
+        "pr_auc_std": 0.0018,
+        "f1_mean": 0.8183,
+        "f1_std": 0.0029,
+        "precision_mean": 0.7499,
+        "recall_mean": 0.9005
+      },
+      {
+        "vectorizer": "1-2-gram, min_df=2, no cap",
+        "model": "logreg_balanced",
+        "params": "{'C': 2.0}",
+        "n_terms": 695330,
+        "pr_auc_mean": 0.9065,
+        "pr_auc_std": 0.0018,
+        "f1_mean": 0.8187,
+        "f1_std": 0.0023,
+        "precision_mean": 0.7523,
+        "recall_mean": 0.8979
+      },
+      {
+        "vectorizer": "1-2-gram, min_df=10, no cap",
+        "model": "logreg_balanced",
+        "params": "{'C': 0.5}",
+        "n_terms": 154950,
+        "pr_auc_mean": 0.8914,
+        "pr_auc_std": 0.0019,
+        "f1_mean": 0.7891,
+        "f1_std": 0.002,
+        "precision_mean": 0.6961,
+        "recall_mean": 0.9108
+      },
+      {
+        "vectorizer": "1-2-gram, min_df=5, 200k",
+        "model": "logreg_balanced",
+        "params": "{'C': 0.5}",
+        "n_terms": 200000,
+        "pr_auc_mean": 0.8908,
+        "pr_auc_std": 0.002,
+        "f1_mean": 0.7889,
+        "f1_std": 0.0018,
+        "precision_mean": 0.6961,
+        "recall_mean": 0.9103
+      },
+      {
+        "vectorizer": "1-2-gram, min_df=5, no cap",
+        "model": "logreg_balanced",
+        "params": "{'C': 0.5}",
+        "n_terms": 281294,
+        "pr_auc_mean": 0.8899,
+        "pr_auc_std": 0.0021,
+        "f1_mean": 0.7883,
+        "f1_std": 0.0021,
+        "precision_mean": 0.6956,
+        "recall_mean": 0.9095
+      },
+      {
+        "vectorizer": "1-2-gram, min_df=2, no cap",
+        "model": "logreg_balanced",
+        "params": "{'C': 0.5}",
+        "n_terms": 695330,
+        "pr_auc_mean": 0.8873,
+        "pr_auc_std": 0.0021,
+        "f1_mean": 0.7864,
+        "f1_std": 0.0024,
+        "precision_mean": 0.694,
+        "recall_mean": 0.9072
+      },
+      {
+        "vectorizer": "1-gram, min_df=5",
+        "model": "logreg_balanced",
+        "params": "{'C': 2.0}",
+        "n_terms": 25959,
+        "pr_auc_mean": 0.8533,
+        "pr_auc_std": 0.0019,
+        "f1_mean": 0.7448,
+        "f1_std": 0.0038,
+        "precision_mean": 0.6422,
+        "recall_mean": 0.8865
+      },
+      {
+        "vectorizer": "1-gram, min_df=5",
+        "model": "logreg_balanced",
+        "params": "{'C': 8.0}",
+        "n_terms": 25959,
+        "pr_auc_mean": 0.8484,
+        "pr_auc_std": 0.0015,
+        "f1_mean": 0.745,
+        "f1_std": 0.0038,
+        "precision_mean": 0.6512,
+        "recall_mean": 0.8703
+      },
+      {
+        "vectorizer": "1-gram, min_df=5",
+        "model": "logreg_balanced",
+        "params": "{'C': 0.5}",
+        "n_terms": 25959,
+        "pr_auc_mean": 0.8457,
+        "pr_auc_std": 0.0022,
+        "f1_mean": 0.7342,
+        "f1_std": 0.0028,
+        "precision_mean": 0.623,
+        "recall_mean": 0.8939
+      }
+    ],
+    "stage2": [
+      {
+        "vectorizer": "1-2-gram, min_df=2, no cap",
+        "model": "logreg",
+        "params": "{'C': 8.0}",
+        "n_terms": 695330,
+        "pr_auc_mean": 0.9138,
+        "pr_auc_std": 0.0014,
+        "f1_mean": 0.8236,
+        "f1_std": 0.0029,
+        "precision_mean": 0.8889,
+        "recall_mean": 0.7672
+      },
+      {
+        "vectorizer": "1-2-gram, min_df=2, no cap",
+        "model": "logreg",
+        "params": "{'C': 32.0}",
+        "n_terms": 695330,
+        "pr_auc_mean": 0.9137,
+        "pr_auc_std": 0.0015,
+        "f1_mean": 0.828,
+        "f1_std": 0.0034,
+        "precision_mean": 0.8812,
+        "recall_mean": 0.7809
+      },
+      {
+        "vectorizer": "1-2-gram, min_df=2, no cap",
+        "model": "logreg_balanced",
+        "params": "{'C': 32.0}",
+        "n_terms": 695330,
+        "pr_auc_mean": 0.9133,
+        "pr_auc_std": 0.0015,
+        "f1_mean": 0.8364,
+        "f1_std": 0.0006,
+        "precision_mean": 0.82,
+        "recall_mean": 0.8535
+      },
+      {
+        "vectorizer": "1-2-gram, min_df=2, no cap",
+        "model": "logreg_balanced",
+        "params": "{'C': 8.0}",
+        "n_terms": 695330,
+        "pr_auc_mean": 0.9133,
+        "pr_auc_std": 0.0016,
+        "f1_mean": 0.8338,
+        "f1_std": 0.0011,
+        "precision_mean": 0.7963,
+        "recall_mean": 0.875
+      },
+      {
+        "vectorizer": "1-2-gram, min_df=2, no cap",
+        "model": "linear_svc_balanced",
+        "params": "{'C': 1.0}",
+        "n_terms": 695330,
+        "pr_auc_mean": 0.9126,
+        "pr_auc_std": 0.0017,
+        "f1_mean": 0.8362,
+        "f1_std": 0.0015,
+        "precision_mean": 0.8174,
+        "recall_mean": 0.8559
+      },
+      {
+        "vectorizer": "1-2-gram, min_df=2, no cap",
+        "model": "linear_svc_balanced",
+        "params": "{'C': 0.3}",
+        "n_terms": 695330,
+        "pr_auc_mean": 0.9118,
+        "pr_auc_std": 0.0018,
+        "f1_mean": 0.8305,
+        "f1_std": 0.0024,
+        "precision_mean": 0.7782,
+        "recall_mean": 0.8904
+      },
+      {
+        "vectorizer": "1-2-gram, min_df=2, no cap",
+        "model": "logreg",
+        "params": "{'C': 2.0}",
+        "n_terms": 695330,
+        "pr_auc_mean": 0.9065,
+        "pr_auc_std": 0.0016,
+        "f1_mean": 0.8019,
+        "f1_std": 0.0035,
+        "precision_mean": 0.8958,
+        "recall_mean": 0.7259
+      },
+      {
+        "vectorizer": "1-2-gram, min_df=2, no cap",
+        "model": "logreg_balanced",
+        "params": "{'C': 2.0}",
+        "n_terms": 695330,
+        "pr_auc_mean": 0.9065,
+        "pr_auc_std": 0.0018,
+        "f1_mean": 0.8187,
+        "f1_std": 0.0023,
+        "precision_mean": 0.7523,
+        "recall_mean": 0.8979
+      },
+      {
+        "vectorizer": "1-2-gram, min_df=2, no cap",
+        "model": "linear_svc_balanced",
+        "params": "{'C': 0.1}",
+        "n_terms": 695330,
+        "pr_auc_mean": 0.9034,
+        "pr_auc_std": 0.0021,
+        "f1_mean": 0.8109,
+        "f1_std": 0.0023,
+        "precision_mean": 0.7326,
+        "recall_mean": 0.9079
+      },
+      {
+        "vectorizer": "1-2-gram, min_df=2, no cap",
+        "model": "complement_nb",
+        "params": "{'alpha': 0.1}",
+        "n_terms": 695330,
+        "pr_auc_mean": 0.856,
+        "pr_auc_std": 0.0033,
+        "f1_mean": 0.788,
+        "f1_std": 0.0019,
+        "precision_mean": 0.7535,
+        "recall_mean": 0.8257
+      },
+      {
+        "vectorizer": "1-2-gram, min_df=2, no cap",
+        "model": "complement_nb",
+        "params": "{'alpha': 0.3}",
+        "n_terms": 695330,
+        "pr_auc_mean": 0.8391,
+        "pr_auc_std": 0.0024,
+        "f1_mean": 0.6996,
+        "f1_std": 0.0025,
+        "precision_mean": 0.8735,
+        "recall_mean": 0.5835
+      },
+      {
+        "vectorizer": "1-2-gram, min_df=2, no cap",
+        "model": "complement_nb",
+        "params": "{'alpha': 1.0}",
+        "n_terms": 695330,
+        "pr_auc_mean": 0.715,
+        "pr_auc_std": 0.0022,
+        "f1_mean": 0.1537,
+        "f1_std": 0.0073,
+        "precision_mean": 0.9692,
+        "recall_mean": 0.0835
+      }
+    ]
+  }
+}
