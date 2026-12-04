@@ -104,3 +104,6 @@ DL_BATCH_SIZE = 128
 PAD, UNK = "<pad>", "<unk>"
 PAD_ID, UNK_ID = 0, 1
 VOCAB_FILE = PROCESSED_DIR / "vocab.json"
+
+# ---------- Neural nets (Step 10+) ----------
+DL_EMBED_DIM = 100

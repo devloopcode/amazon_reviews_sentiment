@@ -110,3 +110,14 @@ A: Lowercased tokenization into words, numbers and !/?. A vocabulary of about 33
 
 **Q: How did you avoid leakage in the deep learning pipeline?**
 A: Everything learned from data comes from train only: the vocabulary, the max length, and later the class weights. Validation is only encoded, and its unknown words become <unk> (0.56% of tokens). Only the training loader shuffles, and the test loader isn't built until the final evaluation.
+
+## Step 10 — Small neural net and sanity checks
+
+**Q: Which loss and output layer did you use, and why?**
+A: One raw logit with BCEWithLogitsLoss. It's a binary task, the loss applies the sigmoid internally in a numerically stable way, and it supports pos_weight for imbalance. I didn't put a sigmoid in the model: a double sigmoid caps confidence, and a correct logit of 10 would cost 0.31 instead of 0.00005.
+
+**Q: How did you check your network before training it?**
+A: I checked shapes and devices of one batch, compared the initial loss with theory (0.687 measured vs ln 2 = 0.693, and 1.171 vs 1.169 with pos_weight), and overfit 16 examples to a loss of 0.0002 with 16/16 correct. Only then did I train on the full data.
+
+**Q: Why is the initial loss ln(2) even with imbalanced classes?**
+A: An untrained model outputs logits near 0, so it predicts 0.5 for every review, and each review costs −ln(0.5) = ln 2 regardless of class. A model that only learned the class balance would reach about 0.43, so a loss that drops there and stops means it learned nothing beyond the prior.

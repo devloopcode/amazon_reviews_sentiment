@@ -111,3 +111,17 @@ def make_loader(dataset: ReviewDataset, shuffle: bool, batch_size: int = config.
     generator = torch.Generator().manual_seed(seed)
     return DataLoader(dataset, batch_size=batch_size, shuffle=shuffle, collate_fn=collate_fn,
                       generator=generator, num_workers=0)
+
+
+def prepare_datasets(splits=("train", "val")):
+    """Load the saved vocabulary (built from train in Step 9), recompute max_len from TRAIN
+    token lengths (deterministic), and build ReviewDatasets for the requested splits."""
+    import pandas as pd
+
+    vocab = Vocab.load()
+    frames = {s: pd.read_parquet(config.SPLIT_FILES[s], columns=["text", "label"]) for s in splits}
+    train_text = frames["train"]["text"] if "train" in frames else \
+        pd.read_parquet(config.SPLIT_FILES["train"], columns=["text"])["text"]
+    max_len = choose_max_len(train_text.map(lambda t: len(tokenize(t))))
+    datasets = {s: ReviewDataset(f["text"], f["label"], vocab, max_len) for s, f in frames.items()}
+    return vocab, max_len, datasets

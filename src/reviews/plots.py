@@ -201,3 +201,16 @@ def top_coefficients(neg: pd.Series, pos: pd.Series):
     fig.suptitle("Top 20 terms by logistic regression weight (TF-IDF 1-2 grams, trained on train)", fontweight="bold", color=TEXT)
     fig.tight_layout()
     return fig
+
+
+def loss_curve(losses, title: str, log_y: bool = True):
+    """Loss per training step (one series)."""
+    fig, ax = plt.subplots(figsize=(8, 4))
+    ax.plot(range(1, len(losses) + 1), losses, color=POS_COLOR, linewidth=2)
+    if log_y:
+        ax.set_yscale("log")
+    ax.set_title(title)
+    ax.set_xlabel("Training step (one update on the same 16 reviews)")
+    ax.set_ylabel("Loss (BCE with logits)" + (", log scale" if log_y else ""))
+    fig.tight_layout()
+    return fig

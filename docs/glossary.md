@@ -121,3 +121,17 @@ Plain-language definitions, each with a tiny example. New terms are added at eve
 **Dataset / DataLoader / collate_fn (PyTorch):** a Dataset returns one example, a DataLoader groups examples into shuffled or ordered batches, and collate_fn decides how to stack them (here: pad).
 
 **MPS:** Apple's GPU backend for PyTorch on M-series Macs. *Example:* `device = mps:0`.
+
+**Logit:** the raw output score of a model, before turning it into a probability. *Example:* logit 0 → probability 0.5. Logit 10 → 0.99995.
+
+**Sigmoid:** the function that turns a logit into a probability between 0 and 1. *Example:* sigmoid(0) = 0.5.
+
+**Binary cross-entropy (BCE) / BCEWithLogitsLoss:** the loss for yes/no predictions. Confident wrong answers cost a lot, confident right ones almost nothing. BCEWithLogitsLoss applies the sigmoid itself. *Example:* label 1, logit 10 → loss 0.000045.
+
+**pos_weight:** a multiplier on the loss of label-1 examples (our negatives), used against imbalance. *Example:* 5.38 = 245,031 positives / 45,548 negatives in train.
+
+**Mean pooling:** averaging the word vectors of a review into one vector. *Example:* 57 words × 100 numbers → 1 × 100.
+
+**Overfitting a tiny batch (sanity check):** training on a handful of examples until they're memorized, to prove the training code works. *Example:* 16 reviews, loss 0.0002, 16/16 correct.
+
+**Gradient / backward / optimizer step:** the gradient says how to change each weight to lower the loss. `loss.backward()` computes it, `optimizer.step()` applies it, and `optimizer.zero_grad()` clears the old one first.
