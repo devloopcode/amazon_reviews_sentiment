@@ -107,3 +107,10 @@ VOCAB_FILE = PROCESSED_DIR / "vocab.json"
 
 # ---------- Neural nets (Step 10+) ----------
 DL_EMBED_DIM = 100
+DL_LR = 1e-3               # Adam learning rate
+DL_MAX_EPOCHS = {"meanpool": 15, "cnn": 10}
+DL_PATIENCE = 2            # early stopping: stop after 2 epochs without val PR-AUC improvement
+DL_SELECT_METRIC = "pr_auc"
+DL_CNN_FILTERS = 100       # per kernel size
+DL_CNN_KERNELS = (3, 4, 5)
+DL_DROPOUT = 0.5

@@ -128,7 +128,8 @@ def reviews_per_year(df: pd.DataFrame):
     return fig, table, pct_neg
 
 
-def model_comparison(table: pd.DataFrame, prevalence: float, baselines=("majority", "rule"), split_name="validation"):
+def model_comparison(table: pd.DataFrame, prevalence: float, baselines=("majority", "rule"), split_name="validation",
+                     model_label: str = "TF-IDF model"):
     """F1 and PR-AUC per model (horizontal bars). Baselines in gray, on the same axes.
 
     table: index = model name, columns include 'f1' and 'pr_auc'.
@@ -149,7 +150,7 @@ def model_comparison(table: pd.DataFrame, prevalence: float, baselines=("majorit
     axes[1].axvline(prevalence, color=TEXT_2, linestyle="--", linewidth=1)
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch
-    fig.legend(handles=[Patch(color=NEUTRAL_COLOR, label="baseline"), Patch(color=POS_COLOR, label="TF-IDF model"),
+    fig.legend(handles=[Patch(color=NEUTRAL_COLOR, label="baseline"), Patch(color=POS_COLOR, label=model_label),
                         Line2D([], [], color=TEXT_2, linestyle="--", label=f"random model PR-AUC = {prevalence:.3f}")],
                loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.02))
     fig.tight_layout(rect=(0, 0.05, 1, 1))
@@ -212,5 +213,29 @@ def loss_curve(losses, title: str, log_y: bool = True):
     ax.set_title(title)
     ax.set_xlabel("Training step (one update on the same 16 reviews)")
     ax.set_ylabel("Loss (BCE with logits)" + (", log scale" if log_y else ""))
+    fig.tight_layout()
+    return fig
+
+
+def training_curves(history: pd.DataFrame, best_epoch: int, title: str):
+    """Left: train vs validation loss per epoch. Right: train vs validation F1 (same y-scale).
+
+    Train numbers come from a fixed train subset evaluated in eval mode, like validation.
+    """
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.3))
+    e = history["epoch"]
+    for ax, tr, va, ylabel in ((ax1, "train_loss", "val_loss", "Loss (BCE with pos_weight)"),
+                               (ax2, "train_f1", "val_f1", "F1, negative class (threshold 0.5)")):
+        ax.plot(e, history[tr], color=POS_COLOR, linewidth=2, marker="o", markersize=5, label="train (subset)")
+        ax.plot(e, history[va], color=NEG_COLOR, linewidth=2, marker="s", markersize=5, label="validation")
+        ax.axvline(best_epoch, color=TEXT_2, linestyle="--", linewidth=1, label=f"best epoch ({best_epoch}, by val PR-AUC)")
+        ax.set_xlabel("Epoch")
+        ax.set_ylabel(ylabel)
+        ax.set_xticks(e)
+        ax.legend(frameon=False, fontsize=8)
+    ax2.set_ylim(0, 1.0)   # full 0-1 scale: no truncated axis
+    ax1.set_title("Loss per epoch")
+    ax2.set_title("F1 per epoch")
+    fig.suptitle(title, fontweight="bold", color=TEXT)
     fig.tight_layout()
     return fig

@@ -121,3 +121,17 @@ A: I checked shapes and devices of one batch, compared the initial loss with the
 
 **Q: Why is the initial loss ln(2) even with imbalanced classes?**
 A: An untrained model outputs logits near 0, so it predicts 0.5 for every review, and each review costs −ln(0.5) = ln 2 regardless of class. A model that only learned the class balance would reach about 0.43, so a loss that drops there and stops means it learned nothing beyond the prior.
+
+## Step 11 — Training loop and stronger model
+
+**Q: Describe your training loop.**
+A: For each batch: model.train(), zero_grad, forward, BCEWithLogitsLoss with pos_weight from train counts, backward, step. After each epoch I evaluate in eval mode with no_grad on validation and on a fixed train subset, log loss, F1 and PR-AUC to a CSV, checkpoint the best validation PR-AUC, and stop after 2 epochs without improvement.
+
+**Q: Did deep learning beat the classical model?**
+A: No. On validation, TF-IDF + logistic regression had PR-AUC 0.919 and F1 0.846. The best neural net, a 1D-CNN, had 0.894 and 0.822. The CNN did beat a mean-pooling net (0.851), so word order helped, but with this data size and small models trained from scratch, n-gram features with a linear model were stronger, faster and more explainable.
+
+**Q: How did you detect overfitting?**
+A: By comparing train-subset and validation metrics per epoch, measured the same way in eval mode. The CNN's training loss kept falling (0.389 → 0.139) while validation loss rose after epoch 3 (0.353 → 0.503). Early stopping on validation PR-AUC kept epoch 5.
+
+**Q: Why a CNN instead of an LSTM?**
+A: I timed both on my laptop's GPU. The BiLSTM needed about 1.9 s per batch (about 72 min per epoch), the CNN about 0.03 s. The CNN still captures local word order like "not worth it", at a cost I could afford.

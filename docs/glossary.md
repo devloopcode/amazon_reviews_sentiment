@@ -135,3 +135,17 @@ Plain-language definitions, each with a tiny example. New terms are added at eve
 **Overfitting a tiny batch (sanity check):** training on a handful of examples until they're memorized, to prove the training code works. *Example:* 16 reviews, loss 0.0002, 16/16 correct.
 
 **Gradient / backward / optimizer step:** the gradient says how to change each weight to lower the loss. `loss.backward()` computes it, `optimizer.step()` applies it, and `optimizer.zero_grad()` clears the old one first.
+
+**Epoch:** one full pass over the training set. *Example:* 2,271 batches of 128 reviews.
+
+**Learning rate:** the size of each weight update. *Example:* Adam with 0.001. Too high → loss jumps or becomes NaN. Too low → it barely moves.
+
+**Overfitting:** improving on training data while getting worse on new data. *Example:* CNN train loss 0.178 → 0.139 while validation loss 0.389 → 0.503 (epochs 5 → 7).
+
+**Dropout:** randomly zeroes a share of values during training, off in eval mode. *Example:* `Dropout(0.5)` on [1, 1, 1, 1] → [2, 0, 2, 0] in train mode, [1, 1, 1, 1] in eval mode.
+
+**Early stopping / checkpoint:** stop training when the validation metric stops improving, and keep the weights from the best epoch. *Example:* the CNN's best was epoch 5, and training stopped after epoch 7.
+
+**1D convolution (text CNN):** a filter that slides over the word vectors, 3-5 words at a time, and fires on useful phrases. Max-pooling keeps its strongest match. *Example:* a filter could learn to fire on "not worth it" anywhere in a review.
+
+**`model.train()` / `model.eval()` / `torch.no_grad()`:** train mode turns dropout on. Eval mode turns it off. `no_grad` skips gradient bookkeeping during evaluation (faster, less memory).

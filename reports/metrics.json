@@ -448,5 +448,69 @@
     },
     "sec_per_batch": 0.0071,
     "est_epoch_seconds": 16.1
+  },
+  "step11_validation": {
+    "split": "validation",
+    "select_metric": "pr_auc",
+    "threshold_rule": "max F1 on validation",
+    "models": {
+      "majority (baseline)": {
+        "pr_auc": 0.1567,
+        "f1_default": 0.0,
+        "threshold": NaN,
+        "f1_tuned": 0.0,
+        "precision_tuned": 0.0,
+        "recall_tuned": 0.0,
+        "best_epoch": NaN
+      },
+      "classical: TF-IDF + logreg": {
+        "pr_auc": 0.9193,
+        "f1_default": 0.8322,
+        "threshold": 0.3013,
+        "f1_tuned": 0.8461,
+        "precision_tuned": 0.8213,
+        "recall_tuned": 0.8725,
+        "best_epoch": NaN
+      },
+      "NN1: embedding + mean pool": {
+        "pr_auc": 0.8508,
+        "f1_default": 0.7465,
+        "threshold": 0.7344,
+        "f1_tuned": 0.781,
+        "precision_tuned": 0.767,
+        "recall_tuned": 0.7955,
+        "best_epoch": 5.0
+      },
+      "NN2: 1D-CNN + dropout": {
+        "pr_auc": 0.8941,
+        "f1_default": 0.8017,
+        "threshold": 0.7343,
+        "f1_tuned": 0.8218,
+        "precision_tuned": 0.8259,
+        "recall_tuned": 0.8177,
+        "best_epoch": 5.0
+      }
+    },
+    "final_models": {
+      "classical": "classical: TF-IDF + logreg",
+      "neural": "NN2: 1D-CNN + dropout"
+    },
+    "nn_settings": {
+      "embed_dim": 100,
+      "lr": 0.001,
+      "batch_size": 128,
+      "pos_weight": 5.3796,
+      "max_len": 212,
+      "vocab_size": 32752,
+      "cnn": {
+        "filters": 100,
+        "kernels": [
+          3,
+          4,
+          5
+        ],
+        "dropout": 0.5
+      }
+    }
   }
 }
