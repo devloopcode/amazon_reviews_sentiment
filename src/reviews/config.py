@@ -69,3 +69,10 @@ def get_device():
     if torch.backends.mps.is_available():
         return torch.device("mps")
     return torch.device("cpu")
+
+# ---------- TF-IDF (Step 6; n-gram range and min_df may be tuned with CV in Step 7) ----------
+TFIDF_NGRAM_RANGE = (1, 2)        # unigrams + bigrams ("good", "not good")
+TFIDF_MIN_DF = 5                  # ignore terms in fewer than 5 training reviews (typos, rare names)
+TFIDF_MAX_FEATURES = 200_000      # keep the 200k most frequent terms (memory limit on 8 GB RAM)
+# A token = a letter/digit followed by letters/digits/apostrophes: keeps "don't", "5", "i".
+TFIDF_TOKEN_PATTERN = r"(?u)\b\w[\w']*\b"

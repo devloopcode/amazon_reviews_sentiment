@@ -63,3 +63,17 @@ Plain-language definitions, each with a tiny example. New terms are added at eve
 **Long tail:** a few values far larger than most. *Example:* the median review is 54-63 words, but a few have over 2,000.
 
 **Normalized histogram:** bar heights shown as % of each group instead of raw counts, so groups of different sizes can be compared. *Example:* 245,031 positive vs 45,548 negative reviews. In raw counts the negative bars would look tiny, but in % per class both shapes can be compared.
+
+**Bag of words:** a review becomes a vector of word counts, ignoring word order. *Example:* "tea is good" → {tea: 1, is: 1, good: 1}.
+
+**TF-IDF:** term frequency × inverse document frequency. Words frequent in one review but rare across reviews get high weights. *Example:* in our toy set, "tea" (in all 3 reviews) has IDF 1.0 and "bad" (in 1) has 1.693.
+
+**Vocabulary:** the list of terms the vectorizer knows, learned from training data. *Example:* "disgusting" wasn't in the toy vocabulary, so it was ignored in a new review.
+
+**min_df / max_features:** min_df = ignore terms in fewer than N reviews. max_features = keep only the N most frequent terms. *Example:* min_df=5 left 377,549 terms, and max_features kept 200,000.
+
+**Sparse matrix:** a matrix that stores only its non-zero values. *Example:* our TF-IDF matrix is 99.94% zeros, so it takes 269 MB instead of 232.5 GB.
+
+**Pipeline (scikit-learn):** chains preprocessing and a model into one object, so `fit` learns both from the same (training) data. *Example:* `Pipeline([("tfidf", vectorizer), ("clf", LogisticRegression())])`.
+
+**Out-of-vocabulary (OOV) word:** a word in new text that the model never saw in training. *Example:* 0.85% of validation word tokens are OOV.

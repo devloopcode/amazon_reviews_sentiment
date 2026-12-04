@@ -69,3 +69,14 @@ A: On the training set only: 15.7% negatives. Negative reviews are slightly long
 
 **Q: Why EDA on the training set only?**
 A: Plots influence decisions like the max sequence length or which features to use. Looking at validation or test would leak their information into those decisions and make the final score optimistic.
+
+## Step 6 — TF-IDF
+
+**Q: Explain TF-IDF.**
+A: Each review becomes a vector with one value per term. TF is how often the term appears in the review. IDF is high for terms that appear in few reviews and low for terms like "the" that appear everywhere. Multiplying them highlights distinctive words, and each vector is normalized so long reviews don't dominate.
+
+**Q: Why bigrams?**
+A: Unigrams lose word order, so "not good" is just "not" + "good". Bigrams make "not good" its own feature. In my EDA, negation pairs were the most frequent bigrams in negative reviews.
+
+**Q: How did you avoid leakage in preprocessing?**
+A: The vectorizer is inside a scikit-learn Pipeline, so its vocabulary and IDF weights are learned only from the training data, or from the training folds during cross-validation. Validation and test are only transformed.
