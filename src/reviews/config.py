@@ -88,3 +88,9 @@ CLASSICAL_BEST_PARAMS = {
     "linear_svc_balanced": {"C": 1.0},
     "complement_nb": {"alpha": 0.1},
 }
+
+# Decision threshold for the classical model (Step 8): max F1 on validation for
+# TF-IDF(1-2 gram, min_df=2) + logreg C=8. Value is written by code to reports/metrics.json
+# under "step8_threshold_validation" -> read it from there, don't retype it.
+CLASSICAL_FINAL_MODEL = "logreg"
+CLASSICAL_THRESHOLD_RULE = "max_f1_validation"

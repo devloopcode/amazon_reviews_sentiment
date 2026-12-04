@@ -154,3 +154,50 @@ def model_comparison(table: pd.DataFrame, prevalence: float, baselines=("majorit
                loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.02))
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     return fig
+
+
+def pr_curve_with_thresholds(pr: pd.DataFrame, points: dict, prevalence: float, split_name="validation"):
+    """Left: precision-recall curve with chosen points. Right: precision, recall, F1 vs threshold.
+
+    pr: output of evaluate.pr_table. points: {label: threshold}.
+    """
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.6))
+    ax1.plot(pr["recall"], pr["precision"], color=POS_COLOR, linewidth=2, label="logistic regression")
+    ax1.axhline(prevalence, color=TEXT_2, linestyle="--", linewidth=1, label=f"random model (precision = {prevalence:.3f})")
+    markers = ["o", "s", "D"]
+    for (label, thr), mk in zip(points.items(), markers):
+        row = pr.iloc[(pr["threshold"] - thr).abs().argmin()]
+        ax1.plot(row["recall"], row["precision"], marker=mk, markersize=9, color=TEXT, linestyle="none",
+                 markerfacecolor="white", markeredgewidth=2, label=f"{label}: t={thr:.2f} (P={row['precision']:.2f}, R={row['recall']:.2f})")
+    ax1.set_xlim(0, 1.01); ax1.set_ylim(0, 1.03)
+    ax1.set_xlabel("Recall (share of negative reviews caught)")
+    ax1.set_ylabel("Precision (share of flags that are correct)")
+    ax1.set_title(f"Precision-recall curve ({split_name})")
+    ax1.legend(frameon=False, fontsize=8, loc="lower left")
+
+    for col, color, style in (("precision", POS_COLOR, "-"), ("recall", NEG_COLOR, "-"), ("f1", TEXT, "--")):
+        ax2.plot(pr["threshold"], pr[col], color=color, linestyle=style, linewidth=2, label=col)
+    for (label, thr), mk in zip(points.items(), markers):
+        ax2.axvline(thr, color=TEXT_2, linewidth=0.8, linestyle=":")
+        ax2.annotate(label, (thr, 0.03), rotation=90, fontsize=8, color=TEXT_2, xytext=(3, 0), textcoords="offset points")
+    ax2.set_xlim(0, 1); ax2.set_ylim(0, 1.03)
+    ax2.set_xlabel("Decision threshold (predicted probability of 'negative')")
+    ax2.set_ylabel("Score (0 to 1)")
+    ax2.set_title(f"Scores vs threshold ({split_name})")
+    ax2.legend(frameon=False, loc="center right")
+    fig.tight_layout()
+    return fig
+
+
+def top_coefficients(neg: pd.Series, pos: pd.Series):
+    """Words pushing toward negative (orange, positive weights) and toward positive (blue)."""
+    fig, axes = plt.subplots(1, 2, figsize=(11, 0.3 * max(len(neg), len(pos)) + 1.5))
+    for ax, s, color, title in ((axes[0], neg.sort_values(), NEG_COLOR, "Push toward NEGATIVE"),
+                                (axes[1], pos.abs().sort_values(), POS_COLOR, "Push toward POSITIVE")):
+        ax.barh(s.index, s.values, color=color, height=0.7)
+        ax.set_title(title)
+        ax.set_xlabel("Size of logistic regression weight (|coefficient|)")
+        ax.grid(axis="y", visible=False)
+    fig.suptitle("Top 20 terms by logistic regression weight (TF-IDF 1-2 grams, trained on train)", fontweight="bold", color=TEXT)
+    fig.tight_layout()
+    return fig

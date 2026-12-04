@@ -95,3 +95,15 @@ Plain-language definitions, each with a tiny example. New terms are added at eve
 **class_weight="balanced":** errors on the rare class cost more during training. *Example:* with 15.7% negatives, a missed negative counts about 5.4× more than a false alarm.
 
 **Logistic regression / Linear SVM / Naive Bayes:** linear models that give each feature (word) a weight. Logistic regression outputs probabilities, a linear SVM outputs a margin score, and Naive Bayes uses word probabilities per class.
+
+**Decision threshold:** the probability cutoff above which we predict "negative". *Example:* at 0.30, a review with p(negative)=0.35 is flagged. At 0.50 it isn't.
+
+**Precision-recall curve:** precision and recall for every threshold, on one plot. *Example:* our curve passes through (recall 0.87, precision 0.82) at threshold 0.30.
+
+**Confusion matrix:** a 2×2 table of correct and wrong predictions. *Example:* 4,967 caught, 726 missed, 1,081 false alarms, 29,549 correct positives.
+
+**False negative / false positive (for the negative class):** FN = a complaint the model missed. FP = a happy review wrongly flagged as a complaint.
+
+**Coefficient (weight):** how strongly a feature pushes the prediction. In our model, positive = toward negative review. *Example:* "not worth" +17.48, "great" −24.70.
+
+**Label noise:** a label that doesn't match the content. *Example:* "Very disappointed in the raise in price" with 5 stars.

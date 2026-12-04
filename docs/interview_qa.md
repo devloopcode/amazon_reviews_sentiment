@@ -91,3 +91,14 @@ A: Grouped, stratified 3-fold cross-validation on the training set (grouped by u
 
 **Q: Did class_weight="balanced" help?**
 A: It barely changed PR-AUC (0.917 vs 0.919) but shifted the trade-off: recall went from 0.78 to 0.86 and precision from 0.89 to 0.82. It mostly acts like moving the threshold, so I chose the threshold explicitly on validation instead.
+
+## Step 8 — Threshold, interpretation, errors
+
+**Q: How did you choose the decision threshold?**
+A: On the validation set, never on test. I computed precision, recall and F1 at every threshold and picked the one with the highest negative-class F1 (0.30). Compared to 0.5, recall went from 0.78 to 0.87 and precision from 0.89 to 0.82. If missing a complaint were much more costly, I'd use the 90%-recall point (threshold 0.23, precision 0.78).
+
+**Q: What did your model learn?**
+A: The strongest negative features were phrases like "not worth", "not recommend", "disappointing" and "terrible". Positive ones were "great", "delicious", "not bad" and "not disappointed". Bigrams let it reverse words: "good" is positive and "not good" negative. It also uses reviewers' own rating mentions like "2 stars", which is legitimate input but a shortcut I report.
+
+**Q: What kinds of errors does it make?**
+A: In a hand-read sample of 15 validation errors, the most common causes were mixed reviews (praise and complaint together), mild complaints without negative words, and label noise where the text contradicts the stars. These are mostly limits of star ratings as labels, not bugs.

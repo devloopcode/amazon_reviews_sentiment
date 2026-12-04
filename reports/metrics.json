@@ -393,5 +393,39 @@
         "recall_mean": 0.0835
       }
     ]
+  },
+  "step8_threshold_validation": {
+    "model": "tfidf(1-2 gram, min_df=2) + logreg C=8",
+    "rule": "max F1 on validation",
+    "chosen_threshold": 0.3013,
+    "candidates": {
+      "default 0.5": {
+        "threshold": 0.5,
+        "precision": 0.8928,
+        "recall": 0.7794,
+        "f1": 0.8322,
+        "pr_auc": 0.9193,
+        "accuracy": 0.9507,
+        "predicted_negative": 4970.0
+      },
+      "max F1": {
+        "threshold": 0.3013,
+        "precision": 0.8213,
+        "recall": 0.8725,
+        "f1": 0.8461,
+        "pr_auc": 0.9193,
+        "accuracy": 0.9503,
+        "predicted_negative": 6048.0
+      },
+      "recall >= 0.90": {
+        "threshold": 0.2326,
+        "precision": 0.7788,
+        "recall": 0.9001,
+        "f1": 0.8351,
+        "pr_auc": 0.9193,
+        "accuracy": 0.9443,
+        "predicted_negative": 6579.0
+      }
+    }
   }
 }

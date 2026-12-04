@@ -32,3 +32,38 @@ def save_metrics(key: str, value) -> None:
     data[key] = value
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, indent=2, default=str))
+
+
+# ---------- Threshold choice (validation only) ----------
+def pr_table(y_true, scores) -> "pd.DataFrame":
+    """Precision, recall and F1 for every possible threshold (from the PR curve)."""
+    import pandas as pd
+    from sklearn.metrics import precision_recall_curve
+
+    precision, recall, thresholds = precision_recall_curve(y_true, scores, pos_label=1)
+    p, r = precision[:-1], recall[:-1]          # the last point has no threshold
+    f1 = np.where(p + r > 0, 2 * p * r / np.maximum(p + r, 1e-12), 0.0)
+    return pd.DataFrame({"threshold": thresholds, "precision": p, "recall": r, "f1": f1})
+
+
+def threshold_max_f1(y_true, scores) -> float:
+    """Threshold with the highest F1 for the negative class."""
+    t = pr_table(y_true, scores)
+    return float(t.loc[t["f1"].idxmax(), "threshold"])
+
+
+def threshold_for_recall(y_true, scores, min_recall: float) -> float:
+    """Highest threshold that still reaches `min_recall` (= best precision at that recall)."""
+    t = pr_table(y_true, scores)
+    ok = t[t["recall"] >= min_recall]
+    return float(ok["threshold"].max())
+
+
+def confusion(y_true, y_pred) -> "pd.DataFrame":
+    """2x2 confusion matrix with readable labels (negative class = 1)."""
+    import pandas as pd
+    from sklearn.metrics import confusion_matrix
+
+    cm = confusion_matrix(y_true, y_pred, labels=[1, 0])
+    return pd.DataFrame(cm, index=["true negative review (1)", "true positive review (0)"],
+                        columns=["predicted negative (1)", "predicted positive (0)"])
